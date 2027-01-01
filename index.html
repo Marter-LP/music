@@ -5,45 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marter</title>
 <style>
-  /* COLORI E CARATTERE: cambiali qui */
- :root { --carattere: "Helvetica Neue", Arial, sans-serif;
-        --sfondo: #101114; --testo: #e8e8e8; --link: #8fd3c1; }
-body { max-width: 44rem; padding-top: 3rem; }
-h1 { font-size: 4rem; line-height: 1.1; letter-spacing: -0.03em; }
-h2 { font-style: normal; border-top: 1px solid #444; padding-top: 1rem; }
-nav { font-style: normal; }
-.ornamento { display: none; }
+  /* COLORI: cambiali qui */
+  :root { --sfondo: #cfe3d4; --testo: #4d5650; --link: #38423c; }
+
+  body {
+    background: var(--sfondo);
+    color: var(--testo);
+    font: 1.05rem/1.5 "Courier Prime", "Courier New", Courier, monospace;
+    margin: 0;
+    padding: 1.75rem 1.25rem 5rem;
+  }
+  header { display: flex; justify-content: space-between; gap: 1rem; padding: 0 1.75rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 2rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 28.5rem; margin: 0 auto; }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  p a, li a, .frase { font-family: Helvetica, Arial, sans-serif; }
+  img { display: block; width: 100%; margin: 1.5rem 0 2.5rem; }
+  h2 { font: inherit; margin: 1.5rem 0 0; }
+  ul { margin: 0; padding-left: 1.9rem; }
+  @media (max-width: 40rem) { header { padding: 0; } main { margin-top: 2rem; } }
+</style>
 </head>
 <body>
 
-<nav>
-  <a href="#bio">Bio</a>
-  <a href="#lavori">Lavori</a>
-  <a href="#contatti">Contatti</a>
-</nav>
+<header>
+  <nav>
+    <a href="#">[home]</a>
+    <a href="#bio">[bio]</a>
+    <a href="#contatti">[contatti]</a>
+  </nav>
+  <span>~))</span>
+</header>
 
-<div class="ornamento">ʚïɞ</div>
+<main>
+  <p class="frase">Marter (Leonardo Panni) è un compositore di musica elettroacustica.</p>
 
-<h1>Marter</h1>
-<p>Leonardo Panni, compositore. Musica elettroacustica.</p>
+  <!-- FOTO: carica nel repository un file chiamato foto.jpg -->
+  <img src="foto.jpg" alt="Foto di Marter" onerror="this.style.display='none'">
 
-<h2 id="bio">Bio</h2>
-<p>
-  Ha conseguito al Conservatorio L. Cherubini di Firenze le lauree magistrali
-  in Fisarmonica e in Composizione elettroacustica, entrambe con 130/130 e lode.
-  Nel 2026 ha presentato lavori al TONO Festival (GAMeC e Accademia Carrara, Bergamo).
-</p>
+  <h2 id="bio">bio</h2>
+  <p class="frase">Lauree magistrali in Fisarmonica e in Composizione elettroacustica
+  al Conservatorio L. Cherubini di Firenze, entrambe con 130/130 e lode.</p>
 
-<h2 id="lavori">Lavori</h2>
-<ul>
-  <!-- Per aggiungere un lavoro, copia una riga <li>...</li>.
-       Sostituisci # con il link. -->
-  <li><a href="#">Eight Environments</a>, album</li>
-  <li><a href="#">Titolo del lavoro</a>, installazione, anno</li>
-</ul>
+  <h2>suoni</h2>
+  <ul>
+    <!-- copia una riga <li> per aggiungere un lavoro; metti il link al posto di # -->
+    <li><a href="#">Eight Environments</a> [anno]</li>
+    <li><a href="#">titolo del lavoro</a> [anno]</li>
+  </ul>
 
-<h2 id="contatti">Contatti</h2>
-<p><a href="mailto:tua@email.it">tua@email.it</a></p>
+  <h2>dal vivo</h2>
+  <ul>
+    <li><a href="#">TONO Festival, Bergamo</a> [2026]</li>
+  </ul>
+
+  <h2 id="contatti">altrove</h2>
+  <p><a href="#">bandcamp</a>, <a href="#">soundcloud</a>, <a href="#">instagram</a><br>
+  scrivimi: <a href="mailto:tua@email.it">tua@email.it</a></p>
+</main>
 
 </body>
 </html>
