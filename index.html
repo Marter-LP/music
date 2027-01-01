@@ -1,69 +1,229 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marter</title>
-<style>
-  /* COLORI: cambiali qui */
-  :root { --sfondo: #cfe3d4; --testo: #4d5650; --link: #38423c; }
+<title>Marter — Leonardo Panni</title>
 
-  body {
-    background: var(--sfondo);
-    color: var(--testo);
-    font: 1.05rem/1.5 "Courier Prime", "Courier New", Courier, monospace;
-    margin: 0;
-    padding: 1.75rem 1.25rem 5rem;
+<style>
+:root {
+  --sfondo: #cfe3d4;
+  --testo: #4d5650;
+  --link: #38423c;
+}
+
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 1.05rem/1.5 "Courier Prime", "Courier New", Courier, monospace;
+  margin: 0;
+  padding: 1.75rem 1.25rem 5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.75rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+nav a, a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+nav a:hover, a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+main {
+  max-width: 32rem;
+  margin: 3rem auto 0;
+}
+
+a {
+  text-underline-offset: 0.15em;
+}
+
+p a, li a, .frase {
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.frase {
+  line-height: 1.55;
+}
+
+img {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0 2.5rem;
+}
+
+h2 {
+  font: inherit;
+  margin: 2.5rem 0 0.5rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.9rem;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+small {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+footer {
+  margin-top: 4rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 40rem) {
+  header {
+    padding: 0;
   }
-  header { display: flex; justify-content: space-between; gap: 1rem; padding: 0 1.75rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 2rem; }
-  nav a { text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  main { max-width: 28.5rem; margin: 0 auto; }
-  a { color: var(--link); text-underline-offset: 0.15em; }
-  p a, li a, .frase { font-family: Helvetica, Arial, sans-serif; }
-  img { display: block; width: 100%; margin: 1.5rem 0 2.5rem; }
-  h2 { font: inherit; margin: 1.5rem 0 0; }
-  ul { margin: 0; padding-left: 1.9rem; }
-  @media (max-width: 40rem) { header { padding: 0; } main { margin-top: 2rem; } }
+
+  nav {
+    gap: 0.8rem;
+  }
+
+  main {
+    margin-top: 2.5rem;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
   <nav>
     <a href="#">[home]</a>
     <a href="#bio">[bio]</a>
+    <a href="#lavori">[lavori]</a>
+    <a href="#ricerca">[ricerca]</a>
     <a href="#contatti">[contatti]</a>
   </nav>
   <span>~))</span>
 </header>
 
 <main>
-  <p class="frase">Marter (Leonardo Panni) è un compositore di musica elettroacustica.</p>
 
-  <!-- FOTO: carica nel repository un file chiamato foto.jpg -->
-  <img src="foto.jpg" alt="Foto di Marter" onerror="this.style.display='none'">
+  <p class="frase">
+    Marter (Leonardo Panni) è un compositore e sound artist.
+    La sua ricerca si sviluppa tra musica elettroacustica,
+    strumenti acustici, elettronica e sperimentazione sonora.
+  </p>
+
+  <img src="foto.jpg" alt="Marter — Leonardo Panni"
+       onerror="this.style.display='none'">
 
   <h2 id="bio">bio</h2>
-  <p class="frase">Lauree magistrali in Fisarmonica e in Composizione elettroacustica
-  al Conservatorio L. Cherubini di Firenze, entrambe con 130/130 e lode.</p>
 
-  <h2>suoni</h2>
+  <p class="frase">
+    Si è diplomato con lode in Fisarmonica e in Composizione
+    elettroacustica al Conservatorio L. Cherubini di Firenze,
+    conseguendo entrambe le lauree magistrali con 110/110.
+  </p>
+
+  <p class="frase">
+    Il suo lavoro comprende composizione, performance,
+    musica per immagini e installazioni sonore.
+    La sua ricerca indaga il rapporto tra strumenti acustici
+    e sistemi elettronici, con particolare attenzione
+    alle possibilità di trasformazione e controllo del suono
+    in tempo reale.
+  </p>
+
+
+  <h2 id="lavori">suoni</h2>
+
   <ul>
-    <!-- copia una riga <li> per aggiungere un lavoro; metti il link al posto di # -->
-    <li><a href="#">Eight Environments</a> [anno]</li>
-    <li><a href="#">titolo del lavoro</a> [anno]</li>
+    <li><a href="#">Eight Environments</a> [2021]</li>
+    <li><a href="#">Life in the Low Tide</a> [2022]</li>
+    <li><a href="#">Live at Chiesa dell'Annunziata</a> [2023]</li>
+    <li><a href="#">De Bestiarum Naturis</a> [2024]</li>
+    <li><a href="#">Accordion Studies II</a> [2025]</li>
+    <li><a href="#">Accordion Studies III</a> [2027]</li>
+    <li><a href="#">The Frog King</a> [2026]</li>
+    <li><a href="#">Mater</a> [2026]</li>
   </ul>
+
+
+  <h2>immagini</h2>
+
+  <ul>
+    <li><a href="#">1+1=1</a> [2021]</li>
+    <li><a href="#">Life in the Low Tide</a> [2022]</li>
+    <li><a href="#">The Last Beach</a> [2023]</li>
+    <li><a href="#">Mondo Altro</a> [2024]</li>
+  </ul>
+
+
+  <h2>spazi</h2>
+
+  <ul>
+    <li><a href="#">Vita Arboris</a> [2024]</li>
+    <li><a href="#">De Bestiarum Naturis — Casa BUCCI</a> [2024]</li>
+    <li><a href="#">Tangle of Memory</a> [2026]</li>
+    <li><a href="#">Fear of Darkness</a> [2026]</li>
+    <li><a href="#">Corpus Ductile</a> [2026]</li>
+  </ul>
+
+
+  <h2 id="ricerca">ricerca</h2>
+
+  <p class="frase">
+    La ricerca si concentra sullo sviluppo di strumenti
+    e interfacce per la performance elettroacustica.
+    In particolare, ha progettato un controller MIDI
+    basato su Arduino, integrato nella fisarmonica,
+    per il controllo dei parametri elettronici durante
+    l'esecuzione strumentale.
+  </p>
+
 
   <h2>dal vivo</h2>
+
   <ul>
-    <li><a href="#">TONO Festival, Bergamo</a> [2026]</li>
+    <li><a href="#">Eight Environments — Live Set</a> [2022]</li>
+    <li><a href="#">Playlist Festival</a> [2022]</li>
+    <li><a href="#">TONO Festival, GAMeC, Bergamo</a> [2026]</li>
+    <li><a href="#">Magnetica Festival, Tempo Reale</a> [2026–27]</li>
+    <li><a href="#">Accordion Studies IV — SoundInk</a> [2025]</li>
   </ul>
 
+
   <h2 id="contatti">altrove</h2>
-  <p><a href="#">bandcamp</a>, <a href="#">soundcloud</a>, <a href="#">instagram</a><br>
-  scrivimi: <a href="mailto:tua@email.it">tua@email.it</a></p>
+
+  <p>
+    <a href="#">bandcamp</a>,
+    <a href="#">soundcloud</a>,
+    <a href="#">instagram</a>
+    <br>
+    scrivimi:
+    <a href="mailto:leonardopanni00@gmail.com">
+      leonardopanni00@gmail.com
+    </a>
+  </p>
+
+  <footer>
+    Marter © 2027
+  </footer>
+
 </main>
 
 </body>
