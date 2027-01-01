@@ -6,31 +6,13 @@
 <title>Marter</title>
 <style>
   /* COLORI E CARATTERE: cambiali qui */
-  :root {
-    --sfondo: #ffffff;
-    --testo: #1c1c1c;
-    --link: #2438c7;
-    --carattere: Georgia, "Times New Roman", serif;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --sfondo: #16171a; --testo: #e6e4df; --link: #9fb0ff; }
-  }
-  body {
-    background: var(--sfondo);
-    color: var(--testo);
-    font: 1.05rem/1.65 var(--carattere);
-    max-width: 36rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
-  }
-  a { color: var(--link); text-underline-offset: 0.18em; }
-  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-style: italic; }
-  .ornamento { text-align: center; margin: 3rem 0; }
-  h1 { font-size: 2.4rem; font-weight: normal; margin: 0; }
-  h2 { font-size: 1.25rem; font-weight: normal; font-style: italic; margin-top: 2.5rem; }
-  li { margin-bottom: 0.4rem; }
-</style>
+ :root { --carattere: "Helvetica Neue", Arial, sans-serif;
+        --sfondo: #101114; --testo: #e8e8e8; --link: #8fd3c1; }
+body { max-width: 44rem; padding-top: 3rem; }
+h1 { font-size: 4rem; line-height: 1.1; letter-spacing: -0.03em; }
+h2 { font-style: normal; border-top: 1px solid #444; padding-top: 1rem; }
+nav { font-style: normal; }
+.ornamento { display: none; }
 </head>
 <body>
 
