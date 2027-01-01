@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marter</title>
+<style>
+  /* COLORI E CARATTERE: cambiali qui */
+  :root {
+    --sfondo: #ffffff;
+    --testo: #1c1c1c;
+    --link: #2438c7;
+    --carattere: Georgia, "Times New Roman", serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --sfondo: #16171a; --testo: #e6e4df; --link: #9fb0ff; }
+  }
+  body {
+    background: var(--sfondo);
+    color: var(--testo);
+    font: 1.05rem/1.65 var(--carattere);
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-style: italic; }
+  .ornamento { text-align: center; margin: 3rem 0; }
+  h1 { font-size: 2.4rem; font-weight: normal; margin: 0; }
+  h2 { font-size: 1.25rem; font-weight: normal; font-style: italic; margin-top: 2.5rem; }
+  li { margin-bottom: 0.4rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#bio">Bio</a>
+  <a href="#lavori">Lavori</a>
+  <a href="#contatti">Contatti</a>
+</nav>
+
+<div class="ornamento">ʚïɞ</div>
+
+<h1>Marter</h1>
+<p>Leonardo Panni, compositore. Musica elettroacustica.</p>
+
+<h2 id="bio">Bio</h2>
+<p>
+  Ha conseguito al Conservatorio L. Cherubini di Firenze le lauree magistrali
+  in Fisarmonica e in Composizione elettroacustica, entrambe con 130/130 e lode.
+  Nel 2026 ha presentato lavori al TONO Festival (GAMeC e Accademia Carrara, Bergamo).
+</p>
+
+<h2 id="lavori">Lavori</h2>
+<ul>
+  <!-- Per aggiungere un lavoro, copia una riga <li>...</li>.
+       Sostituisci # con il link. -->
+  <li><a href="#">Eight Environments</a>, album</li>
+  <li><a href="#">Titolo del lavoro</a>, installazione, anno</li>
+</ul>
+
+<h2 id="contatti">Contatti</h2>
+<p><a href="mailto:tua@email.it">tua@email.it</a></p>
+
+</body>
+</html>
