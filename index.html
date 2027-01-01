@@ -11,21 +11,50 @@
   --sfondo: #cfe3d4;
   --testo: #4d5650;
   --link: #38423c;
+  --linea: rgba(77, 86, 80, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--sfondo);
   color: var(--testo);
-  font: 1.05rem/1.5 "Courier Prime", "Courier New", Courier, monospace;
-  margin: 0;
-  padding: 1.75rem 1.25rem 5rem;
+  font: 1.05rem/1.5 "Courier Prime", "Courier New", monospace;
+  overflow: hidden;
 }
 
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* MENU FISSO */
+
 header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 1rem;
-  padding: 0 1.75rem;
+  padding: 1.2rem 1.75rem;
+  background: var(--sfondo);
+  border-bottom: 1px solid var(--linea);
 }
 
 nav {
@@ -34,74 +63,127 @@ nav {
   gap: 1.5rem;
 }
 
-nav a, a {
-  color: var(--link);
-  text-decoration: none;
+nav a {
+  white-space: nowrap;
 }
 
-nav a:hover, a:hover {
+nav a.active {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
+
+.logo {
+  white-space: nowrap;
+}
+
+/* NAVIGAZIONE ORIZZONTALE */
 
 main {
-  max-width: 32rem;
-  margin: 3rem auto 0;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
 }
 
-a {
-  text-underline-offset: 0.15em;
+main::-webkit-scrollbar {
+  display: none;
 }
 
-p a, li a, .frase {
-  font-family: Helvetica, Arial, sans-serif;
+section {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  padding: 7.5rem 2rem 3rem;
+  scroll-snap-align: start;
+  overflow-y: auto;
 }
 
-.frase {
-  line-height: 1.55;
-}
-
-img {
-  display: block;
+.contenuto {
   width: 100%;
-  margin: 1.5rem 0 2.5rem;
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.numero {
+  font-size: 0.8rem;
+  opacity: 0.65;
+  margin-bottom: 3rem;
+}
+
+h1, h2 {
+  font: inherit;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.1;
+  margin: 0 0 2rem;
 }
 
 h2 {
-  font: inherit;
-  margin: 2.5rem 0 0.5rem;
+  margin: 0 0 1.5rem;
+}
+
+p {
+  margin: 0 0 1.5rem;
+}
+
+.frase {
+  font-family: Helvetica, Arial, sans-serif;
+  max-width: 32rem;
 }
 
 ul {
+  list-style: none;
+  padding: 0;
   margin: 0;
-  padding-left: 1.9rem;
 }
 
 li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.55rem;
 }
 
-small {
-  font-size: 0.8rem;
-  opacity: 0.75;
-}
-
-footer {
-  margin-top: 4rem;
+.anno {
+  opacity: 0.65;
   font-size: 0.85rem;
 }
 
-@media (max-width: 40rem) {
+.immagine {
+  display: block;
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.piccola {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: 3rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
   header {
-    padding: 0;
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   nav {
-    gap: 0.8rem;
+    gap: 0.7rem 1rem;
+    font-size: 0.85rem;
   }
 
-  main {
-    margin-top: 2.5rem;
+  section {
+    padding: 8rem 1.25rem 2rem;
+  }
+
+  .numero {
+    margin-bottom: 2rem;
   }
 }
 </style>
@@ -111,120 +193,251 @@ footer {
 
 <header>
   <nav>
-    <a href="#">[home]</a>
-    <a href="#bio">[bio]</a>
-    <a href="#lavori">[lavori]</a>
+    <a href="#home" class="active">[home]</a>
+    <a href="#suoni">[suoni]</a>
+    <a href="#immagini">[immagini]</a>
+    <a href="#spazi">[spazi]</a>
     <a href="#ricerca">[ricerca]</a>
+    <a href="#live">[live]</a>
+    <a href="#bio">[bio]</a>
     <a href="#contatti">[contatti]</a>
   </nav>
-  <span>~))</span>
+
+  <span class="logo">~))</span>
 </header>
 
-<main>
+<main id="portfolio">
 
-  <p class="frase">
-    Marter (Leonardo Panni) è un compositore e sound artist.
-    La sua ricerca si sviluppa tra musica elettroacustica,
-    strumenti acustici, elettronica e sperimentazione sonora.
-  </p>
+  <!-- HOME -->
 
-  <img src="foto.jpg" alt="Marter — Leonardo Panni"
-       onerror="this.style.display='none'">
+  <section id="home">
+    <div class="contenuto">
+      <div class="numero">00 / HOME</div>
 
-  <h2 id="bio">bio</h2>
+      <h1>Marter</h1>
 
-  <p class="frase">
-    Si è diplomato con lode in Fisarmonica e in Composizione
-    elettroacustica al Conservatorio L. Cherubini di Firenze,
-    conseguendo entrambe le lauree magistrali con 110/110.
-  </p>
+      <p class="frase">
+        Marter (Leonardo Panni) è un compositore e sound artist.
+        La sua ricerca si sviluppa tra musica elettroacustica,
+        strumenti acustici, elettronica e sperimentazione sonora.
+      </p>
 
-  <p class="frase">
-    Il suo lavoro comprende composizione, performance,
-    musica per immagini e installazioni sonore.
-    La sua ricerca indaga il rapporto tra strumenti acustici
-    e sistemi elettronici, con particolare attenzione
-    alle possibilità di trasformazione e controllo del suono
-    in tempo reale.
-  </p>
+      <p class="piccola">
+        composizione · sound art · live electronics
+      </p>
+    </div>
+  </section>
 
 
-  <h2 id="lavori">suoni</h2>
+  <!-- SUONI -->
 
-  <ul>
-    <li><a href="#">Eight Environments</a> [2021]</li>
-    <li><a href="#">Life in the Low Tide</a> [2022]</li>
-    <li><a href="#">Live at Chiesa dell'Annunziata</a> [2023]</li>
-    <li><a href="#">De Bestiarum Naturis</a> [2024]</li>
-    <li><a href="#">Accordion Studies II</a> [2025]</li>
-    <li><a href="#">Accordion Studies III</a> [2027]</li>
-    <li><a href="#">The Frog King</a> [2026]</li>
-    <li><a href="#">Mater</a> [2026]</li>
-  </ul>
+  <section id="suoni">
+    <div class="contenuto">
+      <div class="numero">01 / SUONI</div>
 
+      <h2>Suoni</h2>
 
-  <h2>immagini</h2>
+      <ul>
+        <li>Eight Environments <span class="anno">[2021]</span></li>
+        <li>Life in the Low Tide — Original Soundtrack <span class="anno">[2022]</span></li>
+        <li>Live at Chiesa dell'Annunziata <span class="anno">[2023]</span></li>
+        <li>De Bestiarum Naturis <span class="anno">[2024]</span></li>
+        <li>Vita Arboris <span class="anno">[2024]</span></li>
+        <li>Accordion Studies II of VII <span class="anno">[2025]</span></li>
+        <li>The Frog King <span class="anno">[2026]</span></li>
+        <li>Mater <span class="anno">[2026]</span></li>
+        <li>Accordion Studies III <span class="anno">[2027]</span></li>
+      </ul>
 
-  <ul>
-    <li><a href="#">1+1=1</a> [2021]</li>
-    <li><a href="#">Life in the Low Tide</a> [2022]</li>
-    <li><a href="#">The Last Beach</a> [2023]</li>
-    <li><a href="#">Mondo Altro</a> [2024]</li>
-  </ul>
-
-
-  <h2>spazi</h2>
-
-  <ul>
-    <li><a href="#">Vita Arboris</a> [2024]</li>
-    <li><a href="#">De Bestiarum Naturis — Casa BUCCI</a> [2024]</li>
-    <li><a href="#">Tangle of Memory</a> [2026]</li>
-    <li><a href="#">Fear of Darkness</a> [2026]</li>
-    <li><a href="#">Corpus Ductile</a> [2026]</li>
-  </ul>
+      <p class="piccola">
+        composizioni, album e registrazioni
+      </p>
+    </div>
+  </section>
 
 
-  <h2 id="ricerca">ricerca</h2>
+  <!-- IMMAGINI -->
 
-  <p class="frase">
-    La ricerca si concentra sullo sviluppo di strumenti
-    e interfacce per la performance elettroacustica.
-    In particolare, ha progettato un controller MIDI
-    basato su Arduino, integrato nella fisarmonica,
-    per il controllo dei parametri elettronici durante
-    l'esecuzione strumentale.
-  </p>
+  <section id="immagini">
+    <div class="contenuto">
+      <div class="numero">02 / IMMAGINI</div>
+
+      <h2>Immagini</h2>
+
+      <ul>
+        <li>1+1=1 <span class="anno">[2021]</span></li>
+        <li>Life in the Low Tide <span class="anno">[2022]</span></li>
+        <li>The Last Beach <span class="anno">[2023]</span></li>
+        <li>Mondo Altro <span class="anno">[2024]</span></li>
+      </ul>
+
+      <p class="piccola">
+        musiche originali per film e immagini in movimento
+      </p>
+    </div>
+  </section>
 
 
-  <h2>dal vivo</h2>
+  <!-- SPAZI -->
 
-  <ul>
-    <li><a href="#">Eight Environments — Live Set</a> [2022]</li>
-    <li><a href="#">Playlist Festival</a> [2022]</li>
-    <li><a href="#">TONO Festival, GAMeC, Bergamo</a> [2026]</li>
-    <li><a href="#">Magnetica Festival, Tempo Reale</a> [2026–27]</li>
-    <li><a href="#">Accordion Studies IV — SoundInk</a> [2025]</li>
-  </ul>
+  <section id="spazi">
+    <div class="contenuto">
+      <div class="numero">03 / SPAZI</div>
+
+      <h2>Spazi</h2>
+
+      <ul>
+        <li>De Bestiarum Naturis — Casa BUCCI <span class="anno">[2024]</span></li>
+        <li>Tangle of Memory <span class="anno">[2026]</span></li>
+        <li>Fear of Darkness <span class="anno">[2026]</span></li>
+        <li>Corpus Ductile <span class="anno">[2026]</span></li>
+      </ul>
+
+      <p class="piccola">
+        installazioni sonore e lavori site-specific
+      </p>
+    </div>
+  </section>
 
 
-  <h2 id="contatti">altrove</h2>
+  <!-- RICERCA -->
 
-  <p>
-    <a href="#">bandcamp</a>,
-    <a href="#">soundcloud</a>,
-    <a href="#">instagram</a>
-    <br>
-    scrivimi:
-    <a href="mailto:leonardopanni00@gmail.com">
-      leonardopanni00@gmail.com
-    </a>
-  </p>
+  <section id="ricerca">
+    <div class="contenuto">
+      <div class="numero">04 / RICERCA</div>
 
-  <footer>
-    Marter © 2027
-  </footer>
+      <h2>Ricerca</h2>
+
+      <p class="frase">
+        La ricerca indaga le possibilità di interazione tra
+        strumenti acustici, dispositivi digitali e sistemi
+        di elaborazione sonora in tempo reale.
+      </p>
+
+      <p class="frase">
+        Un progetto centrale riguarda lo sviluppo di un
+        controller MIDI basato su Arduino, integrato nella
+        fisarmonica, per il controllo dei parametri di
+        live electronics durante l'esecuzione.
+      </p>
+
+      <p class="piccola">
+        fisarmonica aumentata · Arduino · MIDI · Ableton Live
+      </p>
+    </div>
+  </section>
+
+
+  <!-- LIVE -->
+
+  <section id="live">
+    <div class="contenuto">
+      <div class="numero">05 / LIVE</div>
+
+      <h2>Live</h2>
+
+      <ul>
+        <li>Playlist Festival — Pesaro <span class="anno">[2022]</span></li>
+        <li>TONO Festival — Bergamo <span class="anno">[2026]</span></li>
+        <li>Magnetica Festival / Tempo Reale — Firenze <span class="anno">[2026–27]</span></li>
+        <li>Accordion Studies IV — SoundInk / Rrok Academy <span class="anno">[2025]</span></li>
+        <li>Performance Labo — Pitti Uomo, Firenze</li>
+      </ul>
+
+      <p class="piccola">
+        concerti, performance e collaborazioni
+      </p>
+    </div>
+  </section>
+
+
+  <!-- BIO -->
+
+  <section id="bio">
+    <div class="contenuto">
+      <div class="numero">06 / BIO</div>
+
+      <h2>Bio</h2>
+
+      <p class="frase">
+        Marter (Leonardo Panni) è un compositore e sound artist.
+        Il suo lavoro attraversa musica elettroacustica,
+        composizione strumentale, live electronics e installazione sonora.
+      </p>
+
+      <p class="frase">
+        Ha conseguito il diploma accademico di II livello
+        in Fisarmonica e in Composizione elettroacustica
+        presso il Conservatorio Luigi Cherubini di Firenze,
+        entrambi con 110/110 e lode.
+      </p>
+
+      <p class="frase">
+        La sua attività comprende composizione, ricerca
+        tecnologica, performance dal vivo e collaborazioni
+        con artisti e istituzioni.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- CONTATTI -->
+
+  <section id="contatti">
+    <div class="contenuto">
+      <div class="numero">07 / CONTATTI</div>
+
+      <h2>Altrove</h2>
+
+      <p>
+        <a href="#" target="_blank">bandcamp</a><br>
+        <a href="#" target="_blank">soundcloud</a><br>
+        <a href="#" target="_blank">instagram</a>
+      </p>
+
+      <p>
+        scrivimi:<br>
+        <a href="mailto:leonardopanni00@gmail.com">
+          leonardopanni00@gmail.com
+        </a>
+      </p>
+    </div>
+  </section>
 
 </main>
+
+<script>
+const portfolio = document.getElementById("portfolio");
+const links = document.querySelectorAll("nav a");
+const sections = document.querySelectorAll("main section");
+
+// Aggiorna la voce attiva del menu
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+}, {
+  root: portfolio,
+  threshold: 0.6
+});
+
+sections.forEach(section => observer.observe(section));
+
+// Scorrimento orizzontale anche con la rotella del mouse
+portfolio.addEventListener("wheel", (event) => {
+  if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+    event.preventDefault();
+    portfolio.scrollLeft += event.deltaY;
+  }
+}, { passive: false });
+</script>
 
 </body>
 </html>
