@@ -9,7 +9,7 @@
 <style>
 
 /* =================================
-   COLORI — MODIFICA QUI
+   1. PERSONALIZZAZIONE
 ================================= */
 
 :root {
@@ -18,11 +18,13 @@
   --giallo: #E8DF63;
   --testo: #29382F;
   --link: #29382F;
-  --linea: rgba(41, 56, 47, 0.3);
+
+  /* Intensità dell'animazione dello sfondo */
+  --animazione: 0.22;
 }
 
 /* =================================
-   BASE
+   2. BASE
 ================================= */
 
 * {
@@ -52,7 +54,7 @@ a:hover {
 }
 
 /* =================================
-   MENU FISSO
+   3. MENU
 ================================= */
 
 header {
@@ -62,7 +64,7 @@ header {
   left: 0;
   width: 100%;
   min-height: 60px;
-  padding: 1rem 1.5rem;
+  padding: 1rem 2rem;
 
   display: flex;
   justify-content: space-between;
@@ -86,7 +88,6 @@ nav a {
 
 nav a.active {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
 
 .logo {
@@ -94,7 +95,7 @@ nav a.active {
 }
 
 /* =================================
-   NAVIGAZIONE ORIZZONTALE
+   4. NAVIGAZIONE ORIZZONTALE
 ================================= */
 
 main {
@@ -118,11 +119,14 @@ main::-webkit-scrollbar {
 }
 
 section {
+  position: relative;
+  isolation: isolate;
+
   flex: 0 0 100vw;
   width: 100vw;
   height: 100vh;
 
-  padding: 7rem 3rem 3rem;
+  padding: 7rem 2rem 3rem;
 
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -135,19 +139,68 @@ section {
 }
 
 /* =================================
-   LAYOUT COMUNE
+   5. ANIMAZIONE SFONDO
+================================= */
+
+section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(120, 150, 129, 0.7),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(232, 223, 99, 0.45),
+      transparent 35%
+    );
+
+  opacity: var(--animazione);
+  filter: blur(35px);
+
+  animation: movimento 24s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes movimento {
+  0% {
+    transform: translate(-3%, -2%) scale(1);
+  }
+
+  50% {
+    transform: translate(3%, 2%) scale(1.08);
+  }
+
+  100% {
+    transform: translate(-1%, 4%) scale(1.02);
+  }
+}
+
+/* =================================
+   6. CONTENUTO
 ================================= */
 
 .contenuto {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
-  max-width: 1150px;
+  max-width: 1350px;
   min-height: 65vh;
-  margin: 0 auto;
+
+  /* Allineamento a sinistra */
+  margin: 0;
+  padding-left: 1rem;
 
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(300px, 1fr);
   align-items: center;
-  gap: 5rem;
+  gap: 4rem;
 }
 
 .testo {
@@ -210,20 +263,20 @@ li {
 }
 
 /* =================================
-   IMMAGINI
+   7. FOTOGRAFIE
 ================================= */
 
 .immagine {
   width: 100%;
-  max-width: 480px;
-  justify-self: end;
+  max-width: 520px;
+  justify-self: start;
 }
 
 .immagine img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  max-height: 68vh;
+  object-fit: contain;
 }
 
 .didascalia {
@@ -232,27 +285,17 @@ li {
   margin-top: 0.5rem;
 }
 
-/* Immagine nascosta se il file non esiste */
-.immagine img:not([src]),
-.immagine img[src=""] {
-  display: none;
-}
-
 /* =================================
-   HOME
+   8. HOME
 ================================= */
 
-#home .contenuto {
-  grid-template-columns: 1fr 1fr;
-}
-
 #home .immagine img {
-  max-height: 65vh;
+  max-height: 70vh;
   object-fit: contain;
 }
 
 /* =================================
-   CONTATTI
+   9. CONTATTI
 ================================= */
 
 #contatti .contenuto {
@@ -261,7 +304,7 @@ li {
 }
 
 /* =================================
-   RESPONSIVE
+   10. RESPONSIVE
 ================================= */
 
 @media (max-width: 700px) {
@@ -290,6 +333,7 @@ li {
     align-items: flex-start;
     gap: 2rem;
     min-height: auto;
+    padding-left: 0;
   }
 
   .testo {
@@ -301,12 +345,23 @@ li {
     max-width: 100%;
   }
 
+  .immagine img {
+    max-height: none;
+  }
+
   #contatti .contenuto {
     padding-top: 2rem;
   }
 
   h1 {
     font-size: 3.5rem;
+  }
+}
+
+/* Disattiva il movimento per chi preferisce meno animazioni */
+@media (prefers-reduced-motion: reduce) {
+  section::before {
+    animation: none;
   }
 }
 
@@ -369,20 +424,49 @@ li {
 
       <div class="testo">
         <div class="numero">01 / SUONI</div>
-
         <h2>Suoni</h2>
 
         <ul>
-          <li>Eight Environments <span class="anno">[2021]</span></li>
-          <li>Life in the Low Tide <span class="anno">[2022]</span></li>
-          <li>Live at Chiesa dell'Annunziata <span class="anno">[2023]</span></li>
-          <li>Mondo Altro <span class="anno">[2024]</span></li>
-          <li>De Bestiarum Naturis <span class="anno">[2024]</span></li>
-          <li>Vita Arboris <span class="anno">[2024]</span></li>
-          <li>Accordion Studies II <span class="anno">[2025]</span></li>
-          <li>The Frog King <span class="anno">[2026]</span></li>
-          <li>Mater <span class="anno">[2026]</span></li>
-          <li>Accordion Studies III <span class="anno">[2027]</span></li>
+          <li>
+            <a href="#">Eight Environments</a>
+            <span class="anno">[2021]</span>
+          </li>
+          <li>
+            <a href="#">Life in the Low Tide</a>
+            <span class="anno">[2022]</span>
+          </li>
+          <li>
+            <a href="#">Live at Chiesa dell'Annunziata</a>
+            <span class="anno">[2023]</span>
+          </li>
+          <li>
+            <a href="#">Mondo Altro</a>
+            <span class="anno">[2024]</span>
+          </li>
+          <li>
+            <a href="#">De Bestiarum Naturis</a>
+            <span class="anno">[2024]</span>
+          </li>
+          <li>
+            <a href="#">Vita Arboris</a>
+            <span class="anno">[2024]</span>
+          </li>
+          <li>
+            <a href="#">Accordion Studies II</a>
+            <span class="anno">[2025]</span>
+          </li>
+          <li>
+            <a href="#">The Frog King</a>
+            <span class="anno">[2026]</span>
+          </li>
+          <li>
+            <a href="#">Mater</a>
+            <span class="anno">[2026]</span>
+          </li>
+          <li>
+            <a href="#">Accordion Studies III</a>
+            <span class="anno">[2027]</span>
+          </li>
         </ul>
 
         <p class="piccola">
@@ -406,14 +490,13 @@ li {
 
       <div class="testo">
         <div class="numero">02 / IMMAGINI</div>
-
         <h2>Immagini</h2>
 
         <ul>
-          <li>1+1=1 <span class="anno">[2021]</span></li>
-          <li>Life in the Low Tide <span class="anno">[2022]</span></li>
-          <li>The Last Beach <span class="anno">[2023]</span></li>
-          <li>Mondo Altro <span class="anno">[2024]</span></li>
+          <li><a href="#">1+1=1</a> <span class="anno">[2021]</span></li>
+          <li><a href="#">Life in the Low Tide</a> <span class="anno">[2022]</span></li>
+          <li><a href="#">The Last Beach</a> <span class="anno">[2023]</span></li>
+          <li><a href="#">Mondo Altro</a> <span class="anno">[2024]</span></li>
         </ul>
 
         <p class="piccola">
@@ -437,14 +520,13 @@ li {
 
       <div class="testo">
         <div class="numero">03 / SPAZI</div>
-
         <h2>Spazi</h2>
 
         <ul>
-          <li>De Bestiarum Naturis <span class="anno">[2024]</span></li>
-          <li>Tangle of Memory <span class="anno">[2026]</span></li>
-          <li>Fear of Darkness <span class="anno">[2026]</span></li>
-          <li>Corpus Ductile <span class="anno">[2026]</span></li>
+          <li><a href="#">De Bestiarum Naturis</a> <span class="anno">[2024]</span></li>
+          <li><a href="#">Tangle of Memory</a> <span class="anno">[2026]</span></li>
+          <li><a href="#">Fear of Darkness</a> <span class="anno">[2026]</span></li>
+          <li><a href="#">Corpus Ductile</a> <span class="anno">[2026]</span></li>
         </ul>
 
         <p class="piccola">
@@ -467,7 +549,6 @@ li {
 
       <div class="testo">
         <div class="numero">04 / RICERCA</div>
-
         <h2>Ricerca</h2>
 
         <p class="frase">
@@ -503,15 +584,14 @@ li {
 
       <div class="testo">
         <div class="numero">05 / LIVE</div>
-
         <h2>Live</h2>
 
         <ul>
-          <li>Playlist Festival — Pesaro <span class="anno">[2022]</span></li>
-          <li>TONO Festival — Bergamo <span class="anno">[2026]</span></li>
-          <li>Magnetica Festival / Tempo Reale <span class="anno">[2026–27]</span></li>
-          <li>Accordion Studies IV — SoundInk / Rrok Academy <span class="anno">[2025]</span></li>
-          <li>Performance Labo — Pitti Uomo, Firenze</li>
+          <li><a href="#">Playlist Festival — Pesaro</a> <span class="anno">[2022]</span></li>
+          <li><a href="#">TONO Festival — Bergamo</a> <span class="anno">[2026]</span></li>
+          <li><a href="#">Magnetica Festival / Tempo Reale</a> <span class="anno">[2026–27]</span></li>
+          <li><a href="#">Accordion Studies IV — SoundInk / Rrok Academy</a> <span class="anno">[2025]</span></li>
+          <li><a href="#">Performance Labo — Pitti Uomo</a></li>
         </ul>
 
         <p class="piccola">
@@ -534,13 +614,19 @@ li {
 
       <div class="testo">
         <div class="numero">06 / BIO</div>
-
         <h2>Bio</h2>
 
         <p class="frase">
-          Marter (Leonardo Panni) è compositore elettroacustico e fisarmonicista con base a Firenze.
-          I sui lavori comprendono composizione elettroacustica, strumentale, 
-          live electronics e installazione sonore.
+          Marter (Leonardo Panni) è un compositore e sound artist.
+          Il suo lavoro attraversa musica elettroacustica,
+          composizione strumentale, live electronics e installazione sonora.
+        </p>
+
+        <p class="frase">
+          Ha conseguito il diploma accademico di II livello
+          in Fisarmonica e in Composizione elettroacustica
+          presso il Conservatorio Luigi Cherubini di Firenze,
+          entrambi con 110/110 e lode.
         </p>
 
         <p class="frase">
@@ -565,7 +651,6 @@ li {
 
       <div class="testo">
         <div class="numero">07 / CONTATTI</div>
-
         <h2>Altrove</h2>
 
         <p>
@@ -595,7 +680,7 @@ li {
 <script>
 
 /* =================================
-   NAVIGAZIONE CON MENU
+   NAVIGAZIONE
 ================================= */
 
 const portfolio = document.getElementById("portfolio");
@@ -638,13 +723,14 @@ links.forEach((link, index) => {
 
 
 /* =================================
-   AGGIORNAMENTO MENU DURANTE SWIPE
+   MENU ATTIVO DURANTE LO SWIPE
 ================================= */
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const index = sections.indexOf(entry.target);
+
       if (index !== -1) {
         currentIndex = index;
         updateMenu(index);
@@ -665,15 +751,17 @@ sections.forEach(section => observer.observe(section));
 
 portfolio.addEventListener("wheel", (event) => {
 
-  // Lascia funzionare lo scorrimento verticale dentro le slide
   const activeSection = sections[currentIndex];
+
   const canScrollVertically =
     activeSection.scrollHeight > activeSection.clientHeight + 2;
 
-  const horizontalGesture = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+  const horizontalGesture =
+    Math.abs(event.deltaX) > Math.abs(event.deltaY);
 
   if (!horizontalGesture && canScrollVertically) {
     const atTop = activeSection.scrollTop <= 0;
+
     const atBottom =
       activeSection.scrollTop + activeSection.clientHeight >=
       activeSection.scrollHeight - 2;
@@ -688,7 +776,6 @@ portfolio.addEventListener("wheel", (event) => {
 
   event.preventDefault();
 
-  // Accumula il movimento per riconoscere anche swipe brevi
   const delta = horizontalGesture ? event.deltaX : event.deltaY;
 
   wheelAccumulator += delta;
