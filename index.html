@@ -1,26 +1,29 @@
 
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marter</title>
+<title>Marter — Leonardo Panni</title>
 
 <style>
 
 /* =================================
-   1. PERSONALIZZAZIONE
+   1. COLORS AND ANIMATION SETTINGS
 ================================= */
 
 :root {
-  --verde: #789681;
-  --crema: #FFF3E4;
-  --giallo: #E8DF63;
-  --testo: #29382F;
+  --green: #789681;
+  --cream: #FFF3E4;
+  --yellow: #E8DF63;
+  --text: #29382F;
   --link: #29382F;
 
-  /* Intensità dell'animazione dello sfondo */
-  --animazione: 0.22;
+  /* Background intensity: 0 to 1 */
+  --animation: 0.85;
+
+  /* Animation speed */
+  --speed: 22s;
 }
 
 /* =================================
@@ -31,14 +34,10 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  background: var(--verde);
-  color: var(--testo);
+  background: var(--green);
+  color: var(--text);
   font: 1rem/1.5 "Courier Prime", "Courier New", monospace;
   overflow: hidden;
 }
@@ -54,7 +53,7 @@ a:hover {
 }
 
 /* =================================
-   3. MENU
+   3. FIXED MENU
 ================================= */
 
 header {
@@ -71,8 +70,8 @@ header {
   align-items: center;
   gap: 1rem;
 
-  background: var(--verde);
-  border-bottom: 1px solid var(--giallo);
+  background: var(--green);
+  border-bottom: 1px solid var(--yellow);
 }
 
 nav {
@@ -95,7 +94,7 @@ nav a.active {
 }
 
 /* =================================
-   4. NAVIGAZIONE ORIZZONTALE
+   4. HORIZONTAL NAVIGATION
 ================================= */
 
 main {
@@ -124,7 +123,7 @@ section {
 
   flex: 0 0 100vw;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
 
   padding: 7rem 2rem 3rem;
 
@@ -134,81 +133,132 @@ section {
   overflow-y: auto;
   overflow-x: hidden;
 
-  background: var(--crema);
-  border-right: 3px solid var(--giallo);
+  background: var(--cream);
+  border-right: 3px solid var(--yellow);
 }
 
 /* =================================
-   5. ANIMAZIONE SFONDO
+   5. ORGANIC ANIMATED BACKGROUND
 ================================= */
+
+/* First layer: large drifting colour fields */
 
 section::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: -20%;
+  z-index: 0;
+  inset: -15%;
+  pointer-events: none;
 
   background:
     radial-gradient(
-      ellipse at 20% 30%,
-      rgba(120, 150, 129, 0.7),
-      transparent 40%
+      ellipse 38% 42% at 15% 25%,
+      rgba(120, 150, 129, 0.75) 0%,
+      rgba(120, 150, 129, 0.25) 45%,
+      transparent 75%
     ),
     radial-gradient(
-      ellipse at 80% 75%,
-      rgba(232, 223, 99, 0.45),
-      transparent 35%
+      ellipse 35% 45% at 75% 70%,
+      rgba(232, 223, 99, 0.65) 0%,
+      rgba(232, 223, 99, 0.2) 50%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 30% 35% at 80% 15%,
+      rgba(165, 190, 160, 0.55) 0%,
+      transparent 75%
     );
 
-  opacity: var(--animazione);
-  filter: blur(35px);
+  opacity: var(--animation);
+  filter: blur(28px);
 
-  animation: movimento 24s ease-in-out infinite alternate;
-  pointer-events: none;
+  animation: organic-drift var(--speed) ease-in-out infinite alternate;
 }
 
-@keyframes movimento {
+/* Second layer: slower, larger shapes */
+
+section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -20%;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 45% 28% at 45% 85%,
+      rgba(190, 204, 160, 0.55),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 25% 40% at 90% 45%,
+      rgba(120, 150, 129, 0.4),
+      transparent 75%
+    );
+
+  opacity: calc(var(--animation) * 0.8);
+  filter: blur(42px);
+  mix-blend-mode: multiply;
+
+  animation: organic-drift-reverse 32s ease-in-out infinite alternate;
+}
+
+@keyframes organic-drift {
   0% {
-    transform: translate(-3%, -2%) scale(1);
+    transform: translate(-4%, -3%) rotate(0deg) scale(1);
   }
 
   50% {
-    transform: translate(3%, 2%) scale(1.08);
+    transform: translate(3%, 2%) rotate(8deg) scale(1.12);
   }
 
   100% {
-    transform: translate(-1%, 4%) scale(1.02);
+    transform: translate(-1%, 5%) rotate(-5deg) scale(1.04);
+  }
+}
+
+@keyframes organic-drift-reverse {
+  0% {
+    transform: translate(4%, 2%) rotate(-5deg) scale(1.1);
+  }
+
+  50% {
+    transform: translate(-3%, -2%) rotate(5deg) scale(0.95);
+  }
+
+  100% {
+    transform: translate(2%, -4%) rotate(0deg) scale(1.08);
   }
 }
 
 /* =================================
-   6. CONTENUTO
+   6. CONTENT GRID
 ================================= */
 
-.contenuto {
+.content {
   position: relative;
   z-index: 1;
 
   width: 100%;
   max-width: 1350px;
-  min-height: 65vh;
+  min-height: calc(100vh - 10rem);
 
-  /* Allineamento a sinistra */
   margin: 0;
   padding-left: 1rem;
 
   display: grid;
   grid-template-columns: minmax(280px, 0.85fr) minmax(300px, 1fr);
-  align-items: center;
+  align-items: start;
   gap: 4rem;
 }
 
-.testo {
+.text {
   width: 100%;
   max-width: 480px;
+  min-height: 65vh;
 }
 
-.numero {
+.number {
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   opacity: 0.65;
@@ -235,7 +285,7 @@ p {
   margin: 0 0 1.2rem;
 }
 
-.frase {
+.description {
   font-family: Helvetica, Arial, sans-serif;
   line-height: 1.6;
   max-width: 30rem;
@@ -251,60 +301,60 @@ li {
   margin-bottom: 0.7rem;
 }
 
-.anno {
+.year {
   opacity: 0.55;
   font-size: 0.85rem;
 }
 
-.piccola {
+.small {
   font-size: 0.8rem;
   opacity: 0.65;
   margin-top: 2rem;
 }
 
 /* =================================
-   7. FOTOGRAFIE
+   7. IMAGES
 ================================= */
 
-.immagine {
+.image {
   width: 100%;
   max-width: 520px;
-  justify-self: start;
+  min-height: 65vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
-.immagine img {
+.image img {
   display: block;
   width: 100%;
   max-height: 68vh;
   object-fit: contain;
+  object-position: left top;
 }
 
-.didascalia {
+.caption {
   font-size: 0.75rem;
   opacity: 0.65;
   margin-top: 0.5rem;
 }
 
-/* =================================
-   8. HOME
-================================= */
-
-#home .immagine img {
+#home .image img {
   max-height: 70vh;
-  object-fit: contain;
 }
 
 /* =================================
-   9. CONTATTI
+   8. CONTACT
 ================================= */
 
-#contatti .contenuto {
-  align-items: start;
+#contact .content {
   padding-top: 5vh;
 }
 
 /* =================================
-   10. RESPONSIVE
+   9. MOBILE
 ================================= */
 
 @media (max-width: 700px) {
@@ -327,7 +377,7 @@ li {
     padding: 8rem 1.3rem 2rem;
   }
 
-  .contenuto {
+  .content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -336,31 +386,35 @@ li {
     padding-left: 0;
   }
 
-  .testo {
+  .text {
     max-width: 100%;
+    min-height: auto;
   }
 
-  .immagine {
+  .image {
     width: 100%;
     max-width: 100%;
+    min-height: auto;
   }
 
-  .immagine img {
+  .image img {
     max-height: none;
-  }
-
-  #contatti .contenuto {
-    padding-top: 2rem;
   }
 
   h1 {
     font-size: 3.5rem;
   }
+
+  #contact .content {
+    padding-top: 2rem;
+  }
 }
 
-/* Disattiva il movimento per chi preferisce meno animazioni */
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-  section::before {
+  section::before,
+  section::after {
     animation: none;
   }
 }
@@ -373,13 +427,13 @@ li {
 <header>
   <nav>
     <a href="#home" class="active">[home]</a>
-    <a href="#suoni">[suoni]</a>
-    <a href="#immagini">[immagini]</a>
-    <a href="#spazi">[spazi]</a>
-    <a href="#ricerca">[ricerca]</a>
+    <a href="#sounds">[sounds]</a>
+    <a href="#moving-images">[moving images]</a>
+    <a href="#spaces">[spaces]</a>
+    <a href="#research">[research]</a>
     <a href="#live">[live]</a>
-    <a href="#bio">[bio]</a>
-    <a href="#contatti">[contatti]</a>
+    <a href="#about">[about]</a>
+    <a href="#contact">[contact]</a>
   </nav>
 
   <span class="logo">~))</span>
@@ -391,188 +445,142 @@ li {
   <!-- HOME -->
 
   <section id="home">
-    <div class="contenuto">
-
-      <div class="testo">
-        <div class="numero">00 / HOME</div>
-
+    <div class="content">
+      <div class="text">
+        <div class="number">00 / HOME</div>
         <h1>Marter</h1>
 
-        <p class="frase">
-          Marter (Leonardo Panni) è un compositore e sound artist.
-          La sua ricerca si sviluppa tra musica elettroacustica,
-          strumenti acustici, elettronica e sperimentazione sonora.
+        <p class="description">
+          Marter (Leonardo Panni) is a composer and sound artist.
+          His practice explores the relationships between
+          electroacoustic music, acoustic instruments,
+          electronics and sound experimentation.
         </p>
 
-        <p class="piccola">
-          composizione · sound art · live electronics
+        <p class="small">
+          composition · sound art · live electronics
         </p>
       </div>
 
-      <div class="immagine">
+      <div class="image">
         <img src="foto.jpg" alt="Marter">
       </div>
-
     </div>
   </section>
 
 
-  <!-- SUONI -->
+  <!-- SOUNDS -->
 
-  <section id="suoni">
-    <div class="contenuto">
-
-      <div class="testo">
-        <div class="numero">01 / SUONI</div>
-        <h2>Suoni</h2>
+  <section id="sounds">
+    <div class="content">
+      <div class="text">
+        <div class="number">01 / SOUNDS</div>
+        <h2>Sounds</h2>
 
         <ul>
-          <li>
-            <a href="#">Eight Environments</a>
-            <span class="anno">[2021]</span>
-          </li>
-          <li>
-            <a href="#">Life in the Low Tide</a>
-            <span class="anno">[2022]</span>
-          </li>
-          <li>
-            <a href="#">Live at Chiesa dell'Annunziata</a>
-            <span class="anno">[2023]</span>
-          </li>
-          <li>
-            <a href="#">Mondo Altro</a>
-            <span class="anno">[2024]</span>
-          </li>
-          <li>
-            <a href="#">De Bestiarum Naturis</a>
-            <span class="anno">[2024]</span>
-          </li>
-          <li>
-            <a href="#">Vita Arboris</a>
-            <span class="anno">[2024]</span>
-          </li>
-          <li>
-            <a href="#">Accordion Studies II</a>
-            <span class="anno">[2025]</span>
-          </li>
-          <li>
-            <a href="#">The Frog King</a>
-            <span class="anno">[2026]</span>
-          </li>
-          <li>
-            <a href="#">Mater</a>
-            <span class="anno">[2026]</span>
-          </li>
-          <li>
-            <a href="#">Accordion Studies III</a>
-            <span class="anno">[2027]</span>
-          </li>
+          <li><a href="#">Eight Environments</a> <span class="year">[2021]</span></li>
+          <li><a href="#">Life in the Low Tide</a> <span class="year">[2022]</span></li>
+          <li><a href="#">Live at Chiesa dell'Annunziata</a> <span class="year">[2023]</span></li>
+          <li><a href="#">Mondo Altro</a> <span class="year">[2024]</span></li>
+          <li><a href="#">De Bestiarum Naturis</a> <span class="year">[2024]</span></li>
+          <li><a href="#">Vita Arboris</a> <span class="year">[2024]</span></li>
+          <li><a href="#">Accordion Studies II of VII</a> <span class="year">[2025]</span></li>
+          <li><a href="#">The Frog King</a> <span class="year">[2026]</span></li>
+          <li><a href="#">Mater</a> <span class="year">[2026]</span></li>
+          <li><a href="#">Accordion Studies III of VII</a> <span class="year">[2027]</span></li>
         </ul>
 
-        <p class="piccola">
-          composizioni, album e registrazioni
-        </p>
+        <p class="small">compositions, albums and recordings</p>
       </div>
 
-      <div class="immagine">
+      <div class="image">
         <img src="eight-environments.jpg" alt="Eight Environments">
-        <div class="didascalia">Eight Environments, 2021</div>
+        <div class="caption">Eight Environments, 2021</div>
       </div>
-
     </div>
   </section>
 
 
-  <!-- IMMAGINI -->
+  <!-- MOVING IMAGES -->
 
-  <section id="immagini">
-    <div class="contenuto">
-
-      <div class="testo">
-        <div class="numero">02 / IMMAGINI</div>
-        <h2>Immagini</h2>
+  <section id="moving-images">
+    <div class="content">
+      <div class="text">
+        <div class="number">02 / MOVING IMAGES</div>
+        <h2>Moving Images</h2>
 
         <ul>
-          <li><a href="#">1+1=1</a> <span class="anno">[2021]</span></li>
-          <li><a href="#">Life in the Low Tide</a> <span class="anno">[2022]</span></li>
-          <li><a href="#">The Last Beach</a> <span class="anno">[2023]</span></li>
-          <li><a href="#">Mondo Altro</a> <span class="anno">[2024]</span></li>
+          <li><a href="#">1+1=1</a> <span class="year">[2021]</span></li>
+          <li><a href="#">Life in the Low Tide</a> <span class="year">[2022]</span></li>
+          <li><a href="#">The Last Beach</a> <span class="year">[2023]</span></li>
+          <li><a href="#">Mondo Altro</a> <span class="year">[2024]</span></li>
         </ul>
 
-        <p class="piccola">
-          musiche originali per film e immagini in movimento
-        </p>
+        <p class="small">original scores for film and moving images</p>
       </div>
 
-      <div class="immagine">
+      <div class="image">
         <img src="mondo-altro.jpg" alt="Mondo Altro">
-        <div class="didascalia">Mondo Altro, 2024</div>
+        <div class="caption">Mondo Altro, 2024</div>
       </div>
-
     </div>
   </section>
 
 
-  <!-- SPAZI -->
+  <!-- SPACES -->
 
-  <section id="spazi">
-    <div class="contenuto">
-
-      <div class="testo">
-        <div class="numero">03 / SPAZI</div>
-        <h2>Spazi</h2>
+  <section id="spaces">
+    <div class="content">
+      <div class="text">
+        <div class="number">03 / SPACES</div>
+        <h2>Spaces</h2>
 
         <ul>
-          <li><a href="#">De Bestiarum Naturis</a> <span class="anno">[2024]</span></li>
-          <li><a href="#">Tangle of Memory</a> <span class="anno">[2026]</span></li>
-          <li><a href="#">Fear of Darkness</a> <span class="anno">[2026]</span></li>
-          <li><a href="#">Corpus Ductile</a> <span class="anno">[2026]</span></li>
+          <li><a href="#">De Bestiarum Naturis</a> <span class="year">[2024]</span></li>
+          <li><a href="#">Tangle of Memory</a> <span class="year">[2026]</span></li>
+          <li><a href="#">Fear of Darkness</a> <span class="year">[2026]</span></li>
+          <li><a href="#">Corpus Ductile</a> <span class="year">[2026]</span></li>
         </ul>
 
-        <p class="piccola">
-          installazioni sonore e lavori site-specific
-        </p>
+        <p class="small">sound installations and site-specific works</p>
       </div>
 
-      <div class="immagine">
-        <img src="installazione.jpg" alt="Installazione sonora">
+      <div class="image">
+        <img src="installazione.jpg" alt="Sound installation">
       </div>
-
     </div>
   </section>
 
 
-  <!-- RICERCA -->
+  <!-- RESEARCH -->
 
-  <section id="ricerca">
-    <div class="contenuto">
+  <section id="research">
+    <div class="content">
+      <div class="text">
+        <div class="number">04 / RESEARCH</div>
+        <h2>Research</h2>
 
-      <div class="testo">
-        <div class="numero">04 / RICERCA</div>
-        <h2>Ricerca</h2>
-
-        <p class="frase">
-          La ricerca indaga le possibilità di interazione tra
-          strumenti acustici, dispositivi digitali e sistemi
-          di elaborazione sonora in tempo reale.
+        <p class="description">
+          My research explores the interaction between
+          acoustic instruments, digital devices and
+          real-time sound processing systems.
         </p>
 
-        <p class="frase">
-          Un progetto centrale riguarda lo sviluppo di un
-          controller MIDI basato su Arduino, integrato nella
-          fisarmonica, per il controllo dei parametri di
-          live electronics durante l'esecuzione.
+        <p class="description">
+          A central project involves the development of an
+          Arduino-based MIDI controller physically integrated
+          into the accordion, allowing electronic parameters
+          to be controlled during performance.
         </p>
 
-        <p class="piccola">
-          fisarmonica aumentata · Arduino · MIDI · Ableton Live
+        <p class="small">
+          augmented accordion · Arduino · MIDI · Ableton Live
         </p>
       </div>
 
-      <div class="immagine">
-        <img src="controller.jpg" alt="Controller MIDI per fisarmonica">
+      <div class="image">
+        <img src="controller.jpg" alt="MIDI controller for accordion">
       </div>
-
     </div>
   </section>
 
@@ -580,97 +588,89 @@ li {
   <!-- LIVE -->
 
   <section id="live">
-    <div class="contenuto">
-
-      <div class="testo">
-        <div class="numero">05 / LIVE</div>
+    <div class="content">
+      <div class="text">
+        <div class="number">05 / LIVE</div>
         <h2>Live</h2>
 
         <ul>
-          <li><a href="#">Playlist Festival — Pesaro</a> <span class="anno">[2022]</span></li>
-          <li><a href="#">TONO Festival — Bergamo</a> <span class="anno">[2026]</span></li>
-          <li><a href="#">Magnetica Festival / Tempo Reale</a> <span class="anno">[2026–27]</span></li>
-          <li><a href="#">Accordion Studies IV — SoundInk / Rrok Academy</a> <span class="anno">[2025]</span></li>
+          <li><a href="#">Playlist Festival — Pesaro</a> <span class="year">[2022]</span></li>
+          <li><a href="#">TONO Festival — Bergamo</a> <span class="year">[2026]</span></li>
+          <li><a href="#">Magnetica Festival / Tempo Reale</a> <span class="year">[2026–27]</span></li>
+          <li><a href="#">Accordion Studies IV — SoundInk / Rrok Academy</a> <span class="year">[2025]</span></li>
           <li><a href="#">Performance Labo — Pitti Uomo</a></li>
         </ul>
 
-        <p class="piccola">
-          concerti, performance e collaborazioni
-        </p>
+        <p class="small">concerts, performances and collaborations</p>
       </div>
 
-      <div class="immagine">
-        <img src="live.jpg" alt="Marter live">
+      <div class="image">
+        <img src="live.jpg" alt="Marter live performance">
       </div>
-
     </div>
   </section>
 
 
-  <!-- BIO -->
+  <!-- ABOUT -->
 
-  <section id="bio">
-    <div class="contenuto">
+  <section id="about">
+    <div class="content">
+      <div class="text">
+        <div class="number">06 / ABOUT</div>
+        <h2>About</h2>
 
-      <div class="testo">
-        <div class="numero">06 / BIO</div>
-        <h2>Bio</h2>
-
-        <p class="frase">
-          Marter (Leonardo Panni) è un compositore e sound artist.
-          Il suo lavoro attraversa musica elettroacustica,
-          composizione strumentale, live electronics e installazione sonora.
+        <p class="description">
+          Marter (Leonardo Panni) is a composer and sound artist.
+          His work moves across electroacoustic music,
+          instrumental composition, live electronics and sound installation.
         </p>
 
-        <p class="frase">
-          Ha conseguito il diploma accademico di II livello
-          in Fisarmonica e in Composizione elettroacustica
-          presso il Conservatorio Luigi Cherubini di Firenze,
-          entrambi con 110/110 e lode.
+        <p class="description">
+          He holds two Master's Degrees from the Luigi Cherubini
+          Conservatory in Florence, in Accordion and
+          Electroacoustic Composition, both awarded with
+          honours (110/110 cum laude).
         </p>
 
-        <p class="frase">
-          La sua attività comprende composizione, ricerca
-          tecnologica, performance dal vivo e collaborazioni
-          con artisti e istituzioni.
+        <p class="description">
+          His practice includes composition, technological
+          research, live performance and collaborations
+          with artists and cultural institutions.
         </p>
       </div>
 
-      <div class="immagine">
+      <div class="image">
         <img src="bio.jpg" alt="Leonardo Panni">
       </div>
-
     </div>
   </section>
 
 
-  <!-- CONTATTI -->
+  <!-- CONTACT -->
 
-  <section id="contatti">
-    <div class="contenuto">
-
-      <div class="testo">
-        <div class="numero">07 / CONTATTI</div>
-        <h2>Altrove</h2>
+  <section id="contact">
+    <div class="content">
+      <div class="text">
+        <div class="number">07 / CONTACT</div>
+        <h2>Elsewhere</h2>
 
         <p>
-          <a href="#" target="_blank">bandcamp</a><br>
-          <a href="#" target="_blank">soundcloud</a><br>
-          <a href="#" target="_blank">instagram</a>
+          <a href="#" target="_blank" rel="noopener">Bandcamp</a><br>
+          <a href="#" target="_blank" rel="noopener">SoundCloud</a><br>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
         </p>
 
         <p>
-          scrivimi:<br>
+          get in touch:<br>
           <a href="mailto:leonardopanni00@gmail.com">
             leonardopanni00@gmail.com
           </a>
         </p>
       </div>
 
-      <div class="immagine">
+      <div class="image">
         <img src="contatti.jpg" alt="">
       </div>
-
     </div>
   </section>
 
@@ -680,7 +680,7 @@ li {
 <script>
 
 /* =================================
-   NAVIGAZIONE
+   NAVIGATION
 ================================= */
 
 const portfolio = document.getElementById("portfolio");
@@ -693,10 +693,8 @@ let wheelAccumulator = 0;
 let wheelResetTimer = null;
 
 function goToSlide(index) {
-  const nextIndex = Math.max(
-    0,
-    Math.min(sections.length - 1, index)
-  );
+  const total = sections.length;
+  const nextIndex = (index + total) % total;
 
   currentIndex = nextIndex;
 
@@ -723,7 +721,7 @@ links.forEach((link, index) => {
 
 
 /* =================================
-   MENU ATTIVO DURANTE LO SWIPE
+   ACTIVE MENU ON SWIPE
 ================================= */
 
 const observer = new IntersectionObserver((entries) => {
@@ -746,7 +744,7 @@ sections.forEach(section => observer.observe(section));
 
 
 /* =================================
-   MOUSE E TRACKPAD
+   MOUSE AND TRACKPAD
 ================================= */
 
 portfolio.addEventListener("wheel", (event) => {
@@ -760,6 +758,7 @@ portfolio.addEventListener("wheel", (event) => {
     Math.abs(event.deltaX) > Math.abs(event.deltaY);
 
   if (!horizontalGesture && canScrollVertically) {
+
     const atTop = activeSection.scrollTop <= 0;
 
     const atBottom =
@@ -805,7 +804,7 @@ portfolio.addEventListener("wheel", (event) => {
 
 
 /* =================================
-   TASTIERA
+   KEYBOARD
 ================================= */
 
 document.addEventListener("keydown", (event) => {
